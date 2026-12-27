@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101a27">
+  <title>Emberwild — A Living Realm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">EMBER<span>WILD</span></div><div class="brand-sub">A LIVING REALM</div></div></div>
+      <div class="realm-title"><span class="realm-kicker">THE FRONTIER</span><strong>Whispering Vale</strong><span class="realm-weather"><i></i> Clear skies</span></div>
+      <div class="top-stats">
+        <div class="level-badge"><div class="level-gem">✧</div><div><small>RANGER</small><b>Lv. <span id="level">1</span></b></div></div>
+        <div class="xp-wrap"><div class="xp-label"><span>EXPERIENCE</span><b><span id="xp">0</span> / <span id="xp-next">40</span></b></div><div class="xp-track"><i id="xp-bar"></i></div></div>
+        <button class="icon-btn sound-btn" id="sound-toggle" aria-label="Toggle sound">♫</button>
+      </div>
+    </header>
+    <section class="game-layout">
+      <div class="world-frame">
+        <canvas id="world" aria-label="The world of Emberwild"></canvas>
+        <div class="world-vignette"></div>
+        <div class="world-topline"><div class="location-chip"><span class="loc-icon">⌖</span><div><small>YOU ARE IN</small><b id="location">Mosslight Glade</b></div></div><div class="day-chip"><span>☼</span><b id="daytime">Day 1 · 08:00</b></div></div>
+        <div class="world-bottomline"><div class="hint-pill"><span class="keycap">E</span><span id="context-hint">Explore the vale</span></div><div class="coords" id="coords">N 04 · E 08</div></div>
+        <div class="toast" id="toast"></div>
+        <div class="damage-flash" id="damage-flash"></div>
+        <div class="mobile-controls" aria-label="Touch controls">
+          <div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-stick" id="joy-stick"></div></div>
+          <div class="mobile-actions"><button class="action-circle spell-action" data-action="spell"><span>✧</span><small>ARCANE</small></button><button class="action-circle attack-action" data-action="attack"><span>⚔</span><small>ATTACK</small></button><button class="action-circle gather-action" data-action="interact"><span>✦</span><small>GATHER</small></button></div>
+        </div>
+      </div>
+      <aside class="side-panel">
+        <div class="vitals"><div class="vital-row"><div class="vital-label"><span class="heart">♥</span><span>VITALITY</span><b id="hp-text">100 / 100</b></div><div class="vital-track hp-track"><i id="hp-bar"></i></div></div><div class="vital-row"><div class="vital-label"><span class="mana">✧</span><span>ESSENCE</span><b id="mana-text">60 / 60</b></div><div class="vital-track mana-track"><i id="mana-bar"></i></div></div></div>
+        <div class="tab-row"><button class="tab active" data-tab="journal">JOURNAL <span class="tab-dot"></span></button><button class="tab" data-tab="pack">PACK</button><button class="tab" data-tab="village">VILLAGE</button></div>
+        <div class="panel-scroll" id="panel-content"></div>
+        <div class="panel-footer"><div class="quick-label">QUICK SLOTS</div><div class="quick-slots"><button class="quick-slot active" data-slot="blade"><span>⚔</span><small>1</small></button><button class="quick-slot" data-slot="spell"><span>✧</span><small>2</small></button><button class="quick-slot" data-slot="potion"><span>♧</span><small>3</small></button><div class="slot-note">Tap or press <b>1—3</b></div></div></div>
+      </aside>
+    </section>
+    <footer class="bottom-bar"><div class="footer-left"><span class="online-dot"></span><span>THE VALE IS ALIVE</span><span class="footer-divider">·</span><span id="villager-count">4 villagers nearby</span></div><div class="controls-legend"><span><b>WASD</b> Move</span><span><b>SPACE</b> Attack</span><span><b>F</b> Arcane bolt</span><span><b>E</b> Gather / talk</span></div><div class="save-status" id="save-status">✦ Saved</div></footer>
+  </main>
+  <div class="modal-backdrop" id="modal-backdrop"><div class="modal-card" id="modal-card"></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
